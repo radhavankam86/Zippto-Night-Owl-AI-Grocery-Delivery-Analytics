@@ -1,0 +1,425 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Zippto Night Owl | Data Analytics</title>
+
+    <link rel="stylesheet" href="./style.css">
+
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+
+<div class="sidebar">
+
+    <h2>🌙 Zippto</h2>
+    <p class="subtitle">Night Owl Analytics</p>
+
+    <nav>
+        <a href="#phase1">01. Project Setup</a>
+        <a href="#phase2">02. Dataset Integration</a>
+        <a href="#phase3">03. Data Cleaning</a>
+        <a href="#phase4">04. Data Analysis</a>
+        <a href="#phase5">05. Dashboard</a>
+        <a href="#phase6">06. Experiment</a>
+        <a href="#phase7">07. AI & Report</a>
+        <a href="#phase8">08. Submission</a>
+    </nav>
+
+</div>
+
+
+<!-- MAIN CONTENT -->
+
+<main class="main">
+
+    <header>
+        <div>
+            <h1>Zippto <span>Night Owl</span></h1>
+            <p>Are late-night orders making or losing money?</p>
+        </div>
+
+        <span class="status">● Project Dashboard</span>
+    </header>
+
+
+    <!-- PHASE 1 -->
+
+    <section id="phase1" class="section">
+
+        <h2>Phase 1: Project Setup</h2>
+
+        <p>Project overview and business objectives.</p>
+
+        <div class="cards">
+
+            <div class="card">
+                <h3>🌙 Night Orders</h3>
+                <h2>00:00 - 04:00</h2>
+                <p>Night delivery time in IST</p>
+            </div>
+
+            <div class="card">
+                <h3>📅 Launch Date</h3>
+                <h2>28 Sep 2026</h2>
+                <p>Night delivery launch</p>
+            </div>
+
+            <div class="card">
+                <h3>📊 Analysis</h3>
+                <h2>16 Weeks</h2>
+                <p>Business performance</p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- PHASE 2 -->
+
+    <section id="phase2" class="section">
+
+        <h2>Phase 2: Dataset Integration</h2>
+
+        <p>Upload the original Zippto dataset ZIP file.</p>
+
+        <div class="upload-box">
+
+            <h3>📁 Upload Dataset</h3>
+
+            <p>Select zippto_night_owl_v1.1.zip</p>
+
+            <input
+                type="file"
+                id="zipFile"
+                accept=".zip"
+            >
+
+            <button type="button" onclick="uploadDataset()">
+                Upload Dataset
+            </button>
+
+            <p id="uploadStatus" role="status">
+                Waiting for dataset...
+            </p>
+
+        </div>
+
+        <div class="file-list">
+
+            <span>orders.csv</span>
+            <span>customers.csv</span>
+            <span>stores.csv</span>
+            <span>riders.csv</span>
+            <span>experiment_assignment.csv</span>
+            <span>cost_sheet.json</span>
+            <span>cost_rider_by_hour.csv</span>
+
+        </div>
+
+    </section>
+
+
+    <!-- PHASE 3 -->
+
+    <section id="phase3" class="section">
+
+        <h2>Phase 3: Data Cleaning</h2>
+
+        <p>Dataset quality and preprocessing.</p>
+
+        <div class="cards">
+
+            <div class="card">
+                <h3>Raw Rows</h3>
+                <h2 id="rawRows">0</h2>
+            </div>
+
+            <div class="card">
+                <h3>Duplicate Rows</h3>
+                <h2 id="duplicates">0</h2>
+            </div>
+
+            <div class="card">
+                <h3>UTC Timestamps</h3>
+                <h2 id="utcRows">0</h2>
+            </div>
+
+            <div class="card">
+                <h3>Test Orders</h3>
+                <h2 id="testRows">0</h2>
+            </div>
+
+        </div>
+
+        <div class="cleaning">
+
+            <p>✔ Remove duplicate order IDs</p>
+            <p>✔ Correct city spellings</p>
+            <p>✔ Convert UTC timestamps to IST</p>
+            <p>✔ Remove test orders</p>
+            <p>✔ Handle refund records separately</p>
+
+        </div>
+
+    </section>
+
+
+    <!-- PHASE 4 -->
+
+    <section id="phase4" class="section">
+
+        <h2>Phase 4: Data Analysis</h2>
+
+        <p>Answers to the 12 business questions.</p>
+
+        <div class="table-container">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>No.</th>
+                        <th>Business Question</th>
+                        <th>Result</th>
+                    </tr>
+                </thead>
+
+                <tbody id="answers">
+
+                    <tr>
+                        <td colspan="3">
+                            Upload dataset to calculate results.
+                        </td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+
+    <!-- PHASE 5 -->
+
+    <section id="phase5" class="section">
+
+        <h2>Phase 5: Interactive Dashboard</h2>
+
+        <p>Explore orders and business performance.</p>
+
+        <div class="filters">
+
+            <select id="cityFilter" onchange="updateDashboard()">
+
+                <option value="All">All Cities</option>
+
+            </select>
+
+            <select id="timeFilter" onchange="updateDashboard()">
+
+                <option value="All">Night + Day</option>
+                <option value="Night">Night</option>
+                <option value="Day">Day</option>
+
+            </select>
+
+        </div>
+
+
+        <div class="cards">
+
+            <div class="card">
+                <h3>Total Orders</h3>
+                <h2 id="totalOrders">0</h2>
+            </div>
+
+            <div class="card">
+                <h3>Total GMV</h3>
+                <h2 id="totalGMV">₹0</h2>
+            </div>
+
+            <div class="card">
+                <h3>Average Order Value</h3>
+                <h2 id="averageValue">₹0</h2>
+            </div>
+
+            <div class="card">
+                <h3>Night Order Share</h3>
+                <h2 id="nightShare">0%</h2>
+            </div>
+
+        </div>
+
+
+        <div class="chart-grid">
+
+            <div class="chart-box">
+                <h3>Night vs Day Orders</h3>
+                <canvas id="nightChart"></canvas>
+            </div>
+
+            <div class="chart-box">
+                <h3>City-wise Orders</h3>
+                <canvas id="cityChart"></canvas>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- PHASE 6 -->
+
+    <section id="phase6" class="section">
+
+        <h2>Phase 6: Experiment Analysis</h2>
+
+        <p>Free Delivery vs Control Group.</p>
+
+        <div class="cards">
+
+            <div class="card">
+                <h3>Free Delivery</h3>
+                <h2 id="freeOrders">0</h2>
+                <p>Night orders per assigned user</p>
+            </div>
+
+            <div class="card">
+                <h3>Control Group</h3>
+                <h2 id="controlOrders">0</h2>
+                <p>Night orders per assigned user</p>
+            </div>
+
+            <div class="card">
+                <h3>Percentage Lift</h3>
+                <h2 id="lift">0%</h2>
+            </div>
+
+        </div>
+
+        <div class="cleaning">
+
+            <p>✔ Compare assigned users</p>
+            <p>✔ Measure night order frequency</p>
+            <p>✔ Calculate percentage lift</p>
+            <p>✔ Evaluate experiment results</p>
+
+        </div>
+
+    </section>
+
+
+    <!-- PHASE 7 -->
+
+    <section id="phase7" class="section">
+
+        <h2>Phase 7: AI Chat & Business Report</h2>
+
+        <div class="report-box">
+
+            <h3>🤖 Ask the Data</h3>
+
+            <input
+                type="text"
+                id="question"
+                placeholder="Ask about night orders, GMV, city..."
+            >
+
+            <button type="button" onclick="askData()">
+                Ask Question
+            </button>
+
+            <p id="aiAnswer">
+                Your answer will appear here.
+            </p>
+
+        </div>
+
+
+        <div class="report-box">
+
+            <h3>📄 CFO Business Report</h3>
+
+            <p id="cfoReport">
+                Upload the dataset to generate a business summary.
+            </p>
+
+            <button type="button" onclick="generateReport()">
+                Generate Report
+            </button>
+
+            <button type="button" onclick="downloadReport()">
+                Download Report
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- PHASE 8 -->
+
+    <section id="phase8" class="section">
+
+        <h2>Phase 8: Final Submission</h2>
+
+        <div class="cards">
+
+            <div class="card">
+                <h3>🐙 GitHub</h3>
+                <p>Public Repository</p>
+            </div>
+
+            <div class="card">
+                <h3>📄 Report</h3>
+                <p>Project PDF</p>
+            </div>
+
+            <div class="card">
+                <h3>📊 Dashboard</h3>
+                <p>Live Deployment</p>
+            </div>
+
+            <div class="card">
+                <h3>💻 Source Code</h3>
+                <p>HTML, CSS, JavaScript</p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <footer>
+        Zippto Night Owl | Data Analyst (Gen AI) Project
+    </footer>
+
+</main>
+
+
+<!-- JAVASCRIPT LIBRARIES -->
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+
+<!-- YOUR JAVASCRIPT FILE -->
+
+<script src="./script.js"></script>
+
+
+</body>
+</html>
